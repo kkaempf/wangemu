@@ -95,12 +95,12 @@ static constexpr kd_keymap_t keydown_keymap_table[] = {
 #endif
 
     // edit mode: down a line
-    { WXK_DOWN,         KC_NOSHIFT,                     IoCardKeyboard::KEYCODE_SF | 0x05 },
+    { WXK_DOWN,         KC_NOSHIFT,                     IoCardKeyboard::KEYCODE_SF | 0x45 },
     { WXK_F5,           KC_NOSHIFT,                     IoCardKeyboard::KEYCODE_SF | 0x05 },
     { WXK_F5,           KC_SHIFT,                       IoCardKeyboard::KEYCODE_SF | 0x15 },
 
     // edit mode: up a line
-    { WXK_UP,           KC_NOSHIFT,                     IoCardKeyboard::KEYCODE_SF | 0x06 },
+    { WXK_UP,           KC_NOSHIFT,                     IoCardKeyboard::KEYCODE_SF | 0x46 },
     { WXK_F6,           KC_NOSHIFT,                     IoCardKeyboard::KEYCODE_SF | 0x06 },
     { WXK_F6,           KC_SHIFT,                       IoCardKeyboard::KEYCODE_SF | 0x16 },
 
@@ -121,28 +121,30 @@ static constexpr kd_keymap_t keydown_keymap_table[] = {
 
     // edit mode: delete a character
     { 'D',              KC_CTRL,                        IoCardKeyboard::KEYCODE_SF | 0x09 },
-    { WXK_DELETE,       KC_ANY,                         IoCardKeyboard::KEYCODE_SF | 0x09 },
-    { WXK_F9,           KC_NOSHIFT | KC_NOCTRL,         IoCardKeyboard::KEYCODE_SF | 0x09 },
+    { WXK_DELETE,       KC_NOSHIFT,                     IoCardKeyboard::KEYCODE_SF | 0x49 },
+	{ WXK_DELETE,       KC_SHIFT,                       IoCardKeyboard::KEYCODE_SF | 0x59 },
+	{ WXK_F9,           KC_NOSHIFT | KC_NOCTRL,         IoCardKeyboard::KEYCODE_SF | 0x09 },
     { WXK_F9,           KC_SHIFT   | KC_NOCTRL,         IoCardKeyboard::KEYCODE_SF | 0x19 },
 
     // edit mode: insert a character
     { 'I',              KC_CTRL,                        IoCardKeyboard::KEYCODE_SF | 0x0A },
-    { WXK_INSERT,       KC_ANY,                         IoCardKeyboard::KEYCODE_SF | 0x0A },
+	{ WXK_INSERT,       KC_NOSHIFT,                     IoCardKeyboard::KEYCODE_SF | 0x4A },
+	{ WXK_INSERT,       KC_SHIFT,                       IoCardKeyboard::KEYCODE_SF | 0x5A },
     { WXK_F10,          KC_NOSHIFT | KC_NOCTRL,         IoCardKeyboard::KEYCODE_SF | 0x0A },
     { WXK_F10,          KC_SHIFT   | KC_NOCTRL,         IoCardKeyboard::KEYCODE_SF | 0x1A },
 
     // edit mode: skip five spaces right
-    { WXK_RIGHT,        KC_SHIFT,                       IoCardKeyboard::KEYCODE_SF | 0x0B },
+    { WXK_RIGHT,        KC_SHIFT,                       IoCardKeyboard::KEYCODE_SF | 0x4C },
     { WXK_F11,          KC_NOSHIFT | KC_NOCTRL,         IoCardKeyboard::KEYCODE_SF | 0x0B },
     { WXK_F11,          KC_SHIFT   | KC_NOCTRL,         IoCardKeyboard::KEYCODE_SF | 0x1B },
 
     // edit mode: skip one space right
-    { WXK_RIGHT,        KC_NOSHIFT,                     IoCardKeyboard::KEYCODE_SF | 0x0C },
+    { WXK_RIGHT,        KC_NOSHIFT,                     IoCardKeyboard::KEYCODE_SF | 0x4C },
     { WXK_F12,          KC_NOSHIFT | KC_NOCTRL,         IoCardKeyboard::KEYCODE_SF | 0x0C },
     { WXK_F12,          KC_SHIFT   | KC_NOCTRL,         IoCardKeyboard::KEYCODE_SF | 0x1C },
 
     // edit mode: skip one space left
-    { WXK_LEFT,         KC_NOSHIFT,                     IoCardKeyboard::KEYCODE_SF | 0x0D },
+    { WXK_LEFT,         KC_NOSHIFT,                     IoCardKeyboard::KEYCODE_SF | 0x4D },
     { WXK_F13,          KC_NOSHIFT,                     IoCardKeyboard::KEYCODE_SF | 0x0D },
     { WXK_F13,          KC_SHIFT,                       IoCardKeyboard::KEYCODE_SF | 0x1D },
 #ifdef __WXMSW__
@@ -151,7 +153,7 @@ static constexpr kd_keymap_t keydown_keymap_table[] = {
 #endif
 
     // edit mode: skip five spaces left
-    { WXK_LEFT,         KC_SHIFT,                       IoCardKeyboard::KEYCODE_SF | 0x0E },
+    { WXK_LEFT,         KC_SHIFT,                       IoCardKeyboard::KEYCODE_SF | 0x4D },
     { WXK_F14,          KC_NOSHIFT,                     IoCardKeyboard::KEYCODE_SF | 0x0E },
     { WXK_F14,          KC_SHIFT,                       IoCardKeyboard::KEYCODE_SF | 0x1E },
 #ifdef __WXMSW__
@@ -159,7 +161,13 @@ static constexpr kd_keymap_t keydown_keymap_table[] = {
     { WXK_F10,          KC_SHIFT   | KC_CTRL,           IoCardKeyboard::KEYCODE_SF | 0x1E },
 #endif
 
-    // edit mode: recall
+		// Page UP / Down
+	{ WXK_PAGEUP,       KC_NOSHIFT,			            IoCardKeyboard::KEYCODE_SF | 0x42 },
+	{ WXK_PAGEDOWN,     KC_NOSHIFT,			            IoCardKeyboard::KEYCODE_SF | 0x43 },
+	{ WXK_PAGEUP,       KC_SHIFT,			            IoCardKeyboard::KEYCODE_SF | 0x52 },
+	{ WXK_PAGEDOWN,     KC_SHIFT,			            IoCardKeyboard::KEYCODE_SF | 0x53 },
+		
+		// edit mode: recall
     { 'F',              KC_CTRL,                        IoCardKeyboard::KEYCODE_SF | 0x0F },
     { WXK_F15,          KC_NOSHIFT,                     IoCardKeyboard::KEYCODE_SF | 0x0F },
     { WXK_F15,          KC_SHIFT,                       IoCardKeyboard::KEYCODE_SF | 0x1F },
@@ -283,6 +291,7 @@ static constexpr oc_keymap_t onchar_keymap_table[] = {
 
     { 'z',      'Z',                    'z' },
     { 'Z',      TOKEN_SELECT,           'Z' },
+
 };
 
 
@@ -345,6 +354,35 @@ Crt::OnChar(wxKeyEvent &event)
                 }
             }
         }
+		// Additional Keycodes for internatinal Keyboard (german)
+		if (smart_term) {
+			if (baseKey == 0xFC) { 
+					key = 0x19;	
+					found_map = true;
+			} else if (baseKey == 0xDC) {
+					key = 0x1F;
+					found_map = true;
+			} else if (baseKey == 0xE4) {
+						key = 0x15;
+						found_map = true;
+			}
+			else if (baseKey == 0xC4) {
+				key = 0x1D;
+				found_map = true;
+			}
+			else if (baseKey == 0xF6) {
+				key = 0x18;
+				found_map = true;
+			}
+			else if (baseKey == 0xD6) {
+				key = 0x1E;
+				found_map = true;
+			}
+			else if (baseKey == 0xDF) {
+				key = 0x8E;
+				found_map = true;
+			}
+		}
 
         if (!found_map && (wxKey >= 32) && (wxKey < 128)) {
             // non-mapped simple ASCII key
@@ -352,8 +390,14 @@ Crt::OnChar(wxKeyEvent &event)
             found_map = true;
         }
     }
-
-    if (found_map) {
+	// Keycode for Underlining, non functioning, spells out atom. (PRINT i.e. A0) 
+	/*if (wxKey == '_') {
+		system2200::dispatchKeystroke(m_parent->getTiedAddr(),
+			m_parent->getTermNum(),
+			0x01A0);
+	}
+	else */ 
+	if (found_map) {
         system2200::dispatchKeystroke(m_parent->getTiedAddr(),
                                       m_parent->getTermNum(),
                                       key);
