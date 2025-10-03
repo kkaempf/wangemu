@@ -42,9 +42,12 @@
     // this really isn't a choice. wxSound on OSX doesn't support an
     // internally generated wav file.
     #define USE_FILE_BEEPS 1
-#else
+#elif defined(__WXMSW__)
     #define DRAW_WITH_RAWBMP 0
     #define USE_FILE_BEEPS 0
+#else /* assume Linux */
+    #define DRAW_WITH_RAWBMP 1
+    #define USE_FILE_BEEPS 1
 #endif
 
 // ========================================================================
