@@ -252,7 +252,7 @@ Crt::generateFontmap()
     //       5 : alt      no       normal
     //       6 : alt      yes      high
     //       7 : alt      yes      high
-#if !(__WXMAC__) && DRAW_WITH_RAWBMP
+#if !defined(__WXMAC__) && DRAW_WITH_RAWBMP
     m_font_map = wxBitmap(256*m_charcell_w, 8*m_charcell_h, 24);   // use DIB
 #else
     m_font_map = wxBitmap(256*m_charcell_w, 8*m_charcell_h, wxBITMAP_SCREEN_DEPTH);

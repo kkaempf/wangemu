@@ -407,7 +407,7 @@ Crt::recalcBorders()
     // only a font change requires a new wxBitmap.
     if (!m_scrbits.IsOk() || (m_scrbits.GetWidth()  != width)  ||
                              (m_scrbits.GetHeight() != height)) {
-#if !(__WXMAC__) && DRAW_WITH_RAWBMP
+#if !defined(__WXMAC__) && DRAW_WITH_RAWBMP
         m_scrbits = wxBitmap(width, height, 24);
 #else
         m_scrbits = wxBitmap(width, height, wxBITMAP_SCREEN_DEPTH);

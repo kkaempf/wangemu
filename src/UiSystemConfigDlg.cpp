@@ -224,11 +224,11 @@ SystemConfigDlg::setMemsizeStrings()
     assert(cpu_cfg != nullptr);
 
     for (const int kb : cpu_cfg->ram_size_options) {
-        char label[10];
+        char label[16];
         if (kb < 1024) {
-            sprintf(&label[0], "%3d KB", kb);
+            snprintf(&label[0], 16, "%3d KB", kb);
         } else {
-            sprintf(&label[0], "%3d MB", kb/1024);
+            snprintf(&label[0], 16, "%3d MB", kb/1024);
         }
         m_mem_size->Append(&label[0], new myClientData(kb));
     }

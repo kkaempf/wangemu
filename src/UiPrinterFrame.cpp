@@ -147,6 +147,7 @@ PrinterFrame::PrinterFrame(const wxString& title, const int io_addr) :
     m_printer_addr(io_addr)   // used later during configuration
 {
 #ifndef __WXMAC__
+    #include "wang.xpm"
     // set the frame icon
     SetIcon(wxICON(wang));
 #endif
