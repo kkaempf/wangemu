@@ -38,8 +38,9 @@ debug: wangemu tags
 opt: OPTFLAGS := -O2
 opt: wangemu tags
 
+DATADIR     := /usr/share/wangemu
 CXX         := `wx-config --cxx`
-CXXFLAGS    := `wx-config --cxxflags` -fno-common -D__LINUX__
+CXXFLAGS    := `wx-config --cxxflags` -fno-common -D__LINUX__ -DDATADIR=\"$(DATADIR)\"
 CXXWARNINGS := -Wall -Wextra -Wshadow -Wformat -Wundef -Wstrict-aliasing=1 \
                -Wno-deprecated-declarations \
                -Wno-ctor-dtor-privacy -Woverloaded-virtual 
@@ -69,6 +70,8 @@ obj/%.o: src/%.c src/%.d
 	$(CXX) $(OPTFLAGS) $(CXXFLAGS) -o $@ -c $<
 
 # ==== link step ====
+wut:
+	echo "Datadir $(DATADIR)"
 
 wangemu: $(OBJFILES)
 	$(CXX) $(OBJFILES) $(LDFLAGS) -o wangemu
