@@ -1,4 +1,4 @@
-// this encapsulates the system under emulation.
+#// this encapsulates the system under emulation.
 
 #include "CardInfo.h"
 #include "Cpu2200.h"
@@ -255,10 +255,16 @@ system2200::initialize()
     SysCfgState ini_cfg;
     ini_cfg.loadIni();
     if (!ini_cfg.configOk(false)) {
-        UI_warn(".ini file wasn't usable -- using a default configuration");
+	/* UI_warn runs the scheduler, which calls system2200::onIdle() and then cpu->status()
+	 * however, 'cpu' is still NULL and causes a SIGSEGV.
+	 * Call setConfig() early here, ensuring cpu != NULL */
         ini_cfg.setDefaults();
+	setConfig(ini_cfg);
+        UI_warn(".ini file wasn't usable -- using a default configuration");
     }
-    setConfig(ini_cfg);
+    else {
+        setConfig(ini_cfg);
+    }
 
 #if 0
     // intentional error, to see if the leak checker finds it
