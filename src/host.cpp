@@ -172,9 +172,12 @@ host::initialize()
     exe_path = stdp.GetResourcesDir();
   #endif
 #endif
-
+#ifdef __LINUX__
+    app_home = stdp.GetUserConfigDir() + "/.wangemu/";
+    wxMkDir(app_home, 0755);
+#else
     app_home = std::string(exe_path.GetPath(wxPATH_GET_VOLUME));
-
+#endif
 #ifdef __WXMSW__
     config = std::make_unique<wxFileConfig>(
                 wxEmptyString,                  // appName
