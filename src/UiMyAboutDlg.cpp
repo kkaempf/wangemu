@@ -91,7 +91,7 @@ MyAboutDlg::MyAboutDlg(wxWindow *parent) :
     top_sizer->AddSpacer(8);
 
     MyStaticText *thanks = new MyStaticText(this, wxID_ANY,
-        "Mike Bahia\n"
+        wxString::FromUTF8("Mike Bahia\n"
         "Max Blomme\n"
         "Eilert Brinkmeyer\n"
         "Carl Coffman\n"
@@ -99,7 +99,8 @@ MyAboutDlg::MyAboutDlg(wxWindow *parent) :
         "Paul Szudzik\n"
         "Smokey Thompson\n"
         "Jan Van de Veen\n"
-        "Alexander Demin (i8080 model)"
+        "Alexander Demin (i8080 model)\n"
+        "Klaus K\u00e4mpf (Linux port)")
         );
     top_sizer->Add(thanks, 0, wxLEFT | wxRIGHT, left_indent);
 
