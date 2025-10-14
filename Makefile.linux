@@ -31,7 +31,7 @@ OBJFILES := $(patsubst src/%.cpp,obj/%.o,$(CPP_SOURCES)) \
 	    $(patsubst src/%.c,obj/%.o,$(C_SOURCES))
 
 # debug build
-debug: OPTFLAGS := -g -O0
+debug: OPTFLAGS := -g -O0 -D_DEBUG
 debug: wangemu tags
 
 # optimized build
@@ -39,7 +39,7 @@ opt: OPTFLAGS := -O2
 opt: wangemu tags
 
 CXX         := `wx-config --cxx`
-CXXFLAGS    := `wx-config --cxxflags` -fno-common
+CXXFLAGS    := `wx-config --cxxflags` -fno-common -D__LINUX__
 CXXWARNINGS := -Wall -Wextra -Wshadow -Wformat -Wundef -Wstrict-aliasing=1 \
                -Wno-deprecated-declarations \
                -Wno-ctor-dtor-privacy -Woverloaded-virtual 

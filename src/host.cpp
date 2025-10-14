@@ -194,6 +194,14 @@ host::initialize()
   #endif
     config = std::make_unique<wxFileConfig>("", "", ini_path.GetFullPath());
     wxConfigBase::Set(config.get());
+#elif defined(__LINUX__)
+    config = std::make_unique<wxFileConfig>(
+                wxEmptyString,                  // appName
+                wxEmptyString,                  // vendorName
+                app_home + "wangemu.ini",       // localFilename
+                wxEmptyString,                  // globalFilename
+                wxCONFIG_USE_LOCAL_FILE
+             );
 #endif
 
     // needed so we can compute a time difference to get ms later
