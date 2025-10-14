@@ -311,7 +311,7 @@ host::fileReq(int requestor, const std::string &title, bool readonly, std::strin
 // return the absolute path to the dir containing the app
 std::string host::getAppHome()
 {
-    return app_home;
+    return DOCDIR;
 }
 
 

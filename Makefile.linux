@@ -39,8 +39,9 @@ opt: OPTFLAGS := -O2
 opt: wangemu tags
 
 DATADIR     := /usr/share/wangemu
+DOCDIR      := /usr/share/doc/packages/wangemu
 CXX         := `wx-config --cxx`
-CXXFLAGS    := `wx-config --cxxflags` -fno-common -D__LINUX__ -DDATADIR=\"$(DATADIR)\"
+CXXFLAGS    := `wx-config --cxxflags` -fno-common -D__LINUX__ -DDATADIR=\"$(DATADIR)\" -DDOCDIR=\"$(DOCDIR)\"
 CXXWARNINGS := -Wall -Wextra -Wshadow -Wformat -Wundef -Wstrict-aliasing=1 \
                -Wno-deprecated-declarations \
                -Wno-ctor-dtor-privacy -Woverloaded-virtual 
